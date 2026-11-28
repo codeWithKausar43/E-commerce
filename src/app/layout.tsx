@@ -14,6 +14,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Suppress unhandled errors from third-party Chrome extensions */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.addEventListener('error', function(event) {
+                if (event.filename && (event.filename.startsWith('chrome-extension://') || event.filename.startsWith('moz-extension://'))) {
+                  event.stopImmediatePropagation();
+                }
+              }, true);
+              window.addEventListener('unhandledrejection', function(event) {
+                if (event.reason && event.reason.stack && (event.reason.stack.includes('chrome-extension://') || event.reason.stack.includes('moz-extension://'))) {
+                  event.stopImmediatePropagation();
+                }
+              }, true);
+            `,
+          }}
+        />
+      </head>
       <body suppressHydrationWarning>
         <SessionProvider>
           <CartProvider>
