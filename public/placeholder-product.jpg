@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#152315"/>
+  <circle cx="200" cy="180" r="70" fill="#1a2e1a" stroke="#2d4a2d" stroke-width="2"/>
+  <path d="M200 130 C220 150, 225 180, 200 210 C175 180, 180 150, 200 130 Z" fill="#3d8c3d"/>
+  <path d="M200 150 L200 200" stroke="#6ebe6e" stroke-width="2"/>
+  <text x="200" y="290" text-anchor="middle" fill="#a8dda8" font-family="sans-serif" font-size="16" font-weight="600">Veda Wellness</text>
+  <text x="200" y="315" text-anchor="middle" fill="#6b8f6b" font-family="sans-serif" font-size="12">100% Ayurvedic</text>
+</svg>

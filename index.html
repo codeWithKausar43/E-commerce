@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veda Wellness – Discover the Power of Ayurveda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary:    #0e1f0e;
+      --bg-secondary:  #152315;
+      --bg-card:       #1a2e1a;
+      --bg-card2:      #1f351f;
+      --bg-input:      #1c2f1c;
+      --accent-green:  #3a7a3a;
+      --accent-light:  #4e9b4e;
+      --accent-btn:    #2e6b2e;
+      --accent-btn2:   #3d8c3d;
+      --text-primary:  #f0f5f0;
+      --text-secondary:#a8c5a8;
+      --text-muted:    #6b8f6b;
+      --gold:          #d4a853;
+      --badge-bg:      #2a4a2a;
+      --border:        #2d4a2d;
+      --shadow:        rgba(0,0,0,0.4);
+      --radius-sm:     8px;
+      --radius-md:     14px;
+      --radius-lg:     20px;
+      --radius-xl:     28px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      max-width: 430px;
+      margin: 0 auto;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--bg-secondary);
+      padding: 14px 20px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .menu-icon {
+      width: 36px; height: 36px;
+      display: flex; flex-direction: column;
+      justify-content: center; gap: 5px; cursor: pointer;
+    }
+    .menu-icon span {
+      display: block; width: 20px; height: 2px;
+      background: var(--text-primary); border-radius: 2px;
+    }
+    .menu-icon span:last-child { width: 14px; }
+    .greeting { font-size: 15px; font-weight: 500; }
+    .greeting span { font-size: 18px; }
+    .bell-btn {
+      width: 36px; height: 36px;
+      background: var(--bg-card2);
+      border: none; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; position: relative;
+    }
+    .bell-btn svg { stroke: var(--text-secondary); }
+    .bell-dot {
+      width: 8px; height: 8px; background: #e55; border-radius: 50%;
+      position: absolute; top: 6px; right: 6px;
+      border: 2px solid var(--bg-secondary);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, #0e2010 0%, #1a3a1a 50%, #142814 100%);
+      padding: 28px 20px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -40px; right: -30px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(74,140,74,0.18) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -30px; left: -20px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(74,140,74,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-size: 28px; font-weight: 700; line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .hero-title span { color: var(--accent-light); }
+    .hero-sub {
+      font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-btn2);
+      color: var(--text-primary);
+      padding: 12px 22px;
+      border-radius: var(--radius-xl);
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(62,140,62,0.35);
+      transition: all 0.2s;
+    }
+    .hero-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
+    .hero-cta svg { stroke: #fff; }
+    .hero-leaf {
+      position: absolute; right: 20px; top: 20px;
+      font-size: 64px; opacity: 0.15; pointer-events: none;
+      transform: rotate(20deg);
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-wrap {
+      padding: 16px 20px 10px;
+      background: var(--bg-secondary);
+    }
+    .search-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 11px 16px;
+    }
+    .search-bar svg { stroke: var(--text-muted); flex-shrink: 0; }
+    .search-bar input {
+      background: none; border: none; outline: none;
+      font-size: 14px; color: var(--text-primary);
+      font-family: inherit; width: 100%;
+    }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    /* ===== CATEGORIES ===== */
+    .categories {
+      padding: 16px 20px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-scroll {
+      display: flex; gap: 10px; overflow-x: auto;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-item {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 6px; cursor: pointer;
+      flex-shrink: 0; min-width: 60px;
+    }
+    .cat-icon {
+      width: 52px; height: 52px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--border);
+      transition: all 0.2s; font-size: 22px;
+    }
+    .cat-item.active .cat-icon {
+      background: var(--accent-btn);
+      border-color: var(--accent-light);
+      box-shadow: 0 4px 14px rgba(62,140,62,0.3);
+    }
+    .cat-label {
+      font-size: 11px; color: var(--text-secondary);
+      font-weight: 500; text-align: center;
+    }
+    .cat-item.active .cat-label { color: var(--accent-light); }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 20px 12px;
+    }
+    .section-title { font-size: 16px; font-weight: 700; }
+    .view-all {
+      font-size: 13px; color: var(--accent-light);
+      text-decoration: none; font-weight: 500;
+    }
+
+    /* ===== PRODUCT CARDS ROW ===== */
+    .products-scroll {
+      display: flex; gap: 12px;
+      padding: 0 20px 4px;
+      overflow-x: auto;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .products-scroll::-webkit-scrollbar { display: none; }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      min-width: 130px; max-width: 140px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+    .product-img-wrap {
+      width: 100%; aspect-ratio: 1;
+      background: linear-gradient(135deg, #1f3a1f, #2a4a2a);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px; overflow: hidden; font-size: 36px;
+    }
+    .product-name {
+      font-size: 12px; font-weight: 600; margin-bottom: 2px; line-height: 1.3;
+    }
+    .product-desc {
+      font-size: 10px; color: var(--text-muted); margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .product-price { font-size: 13px; font-weight: 700; color: var(--text-primary); }
+    .cart-btn {
+      width: 28px; height: 28px;
+      background: var(--accent-btn);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer; transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--accent-light); }
+    .cart-btn svg { stroke: #fff; }
+
+    /* ===== FEATURED PRODUCT CARD ===== */
+    .featured-section { padding: 8px 20px 0; }
+    .featured-card {
+      background: linear-gradient(135deg, #1a3320 0%, #1f3f25 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid #2d5a35;
+      overflow: hidden; cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .featured-card:hover { transform: scale(1.01); }
+    .featured-inner {
+      display: flex; align-items: center; gap: 16px; padding: 20px;
+    }
+    .featured-emoji { font-size: 64px; flex-shrink: 0; }
+    .featured-content { flex: 1; }
+    .featured-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(74,170,74,0.2);
+      border: 1px solid rgba(74,170,74,0.3);
+      border-radius: 20px; padding: 3px 10px;
+      font-size: 10px; color: #6ed06e; margin-bottom: 8px;
+    }
+    .featured-name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .featured-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .featured-row { display: flex; align-items: center; gap: 10px; }
+    .featured-price { font-size: 20px; font-weight: 700; }
+    .featured-btn {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--accent-btn2);
+      color: #fff; border: none; border-radius: 20px;
+      padding: 8px 16px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .featured-btn:hover { background: var(--accent-light); }
+
+    /* ===== BANNER ===== */
+    .banner {
+      margin: 20px;
+      background: linear-gradient(135deg, #1a3a1a 0%, #24502a 50%, #1a3a1a 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid #2d5a35;
+      position: relative; overflow: hidden;
+    }
+    .banner::after {
+      content: '🌿';
+      position: absolute; right: 20px; bottom: -10px;
+      font-size: 70px; opacity: 0.2; transform: rotate(20deg);
+    }
+    .banner-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+      color: var(--accent-light); text-transform: uppercase; margin-bottom: 6px;
+    }
+    .banner-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
+    .banner-title span { color: #7dd47d; }
+    .banner-sub { font-size: 12px; color: var(--text-secondary); }
+
+    /* ===== BENEFITS GRID ===== */
+    .benefits { padding: 0 20px 10px; }
+    .benefits-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+    .benefits-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .benefit-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .benefit-icon {
+      width: 36px; height: 36px;
+      background: var(--badge-bg);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .benefit-text { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+
+    /* ===== CART SECTION ===== */
+    .cart-section { padding: 0 20px 10px; }
+    .cart-title-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0 14px;
+    }
+    .cart-title { font-size: 16px; font-weight: 700; }
+    .edit-btn {
+      font-size: 13px; color: var(--accent-light);
+      background: none; border: none; cursor: pointer;
+      font-family: inherit; font-weight: 500;
+    }
+    .cart-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 10px;
+    }
+    .cart-item-img {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #1f3a1f, #2a4a2a);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; flex-shrink: 0;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .cart-item-price { font-size: 14px; font-weight: 700; }
+    .qty-ctrl {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .qty-btn {
+      width: 28px; height: 28px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px; color: var(--text-primary);
+      transition: background 0.2s;
+    }
+    .qty-btn:hover { background: var(--accent-btn); }
+    .qty-num { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+    .del-btn {
+      background: none; border: none; cursor: pointer;
+      padding: 4px; color: #c05050;
+    }
+
+    /* ===== ORDER SUMMARY ===== */
+    .promo-row {
+      display: flex; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .promo-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px; color: var(--text-primary);
+      font-family: inherit; outline: none;
+    }
+    .promo-input::placeholder { color: var(--text-muted); }
+    .promo-btn {
+      background: var(--accent-btn2);
+      border: none; border-radius: var(--radius-sm);
+      padding: 12px 18px; font-size: 13px; font-weight: 600;
+      color: #fff; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .promo-btn:hover { background: var(--accent-light); }
+    .summary-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--text-secondary);
+      padding: 6px 0;
+    }
+    .summary-row.discount .val { color: #6ed06e; }
+    .summary-row.free .val { color: #6ed06e; }
+    .summary-divider {
+      border: none; border-top: 1px solid var(--border); margin: 8px 0;
+    }
+    .summary-total {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 16px; font-weight: 700; padding-top: 4px;
+    }
+
+    /* ===== CHECKOUT BUTTON ===== */
+    .checkout-btn {
+      width: 100%;
+      background: var(--accent-btn2);
+      border: none; border-radius: var(--radius-xl);
+      padding: 16px;
+      font-size: 15px; font-weight: 700;
+      color: #fff; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 6px 24px rgba(62,140,62,0.4);
+      transition: all 0.2s; margin-bottom: 20px;
+    }
+    .checkout-btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(62,140,62,0.5);
+    }
+
+    /* ===== BOTTOM NAV ===== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-around;
+      padding: 10px 10px 20px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 4px; cursor: pointer; padding: 4px 10px;
+      border-radius: var(--radius-sm); transition: all 0.2s;
+    }
+    .nav-item.active .nav-icon { color: var(--accent-light); }
+    .nav-item.active .nav-label { color: var(--accent-light); font-weight: 600; }
+    .nav-icon { font-size: 20px; color: var(--text-muted); }
+    .nav-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    /* ===== STAR RATING ===== */
+    .stars { color: var(--gold); font-size: 12px; }
+    .rating-count { font-size: 11px; color: var(--text-muted); margin-left: 4px; }
+
+    /* ===== QTY SELECTOR (product detail style) ===== */
+    .qty-selector {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 8px;
+    }
+    .qty-selector .qty-btn-lg {
+      width: 36px; height: 36px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 20px; color: var(--text-primary);
+      transition: background 0.2s;
+    }
+    .qty-selector .qty-btn-lg:hover { background: var(--accent-btn); }
+    .qty-selector .qty-num-lg { font-size: 18px; font-weight: 700; min-width: 28px; text-align: center; }
+
+    /* ===== BADGES ===== */
+    .badge-row {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0;
+    }
+    .badge {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 4px;
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px; font-size: 10px;
+      color: var(--text-secondary); text-align: center;
+      min-width: 72px;
+    }
+    .badge-icon { font-size: 20px; }
+    .badge-label { font-weight: 600; font-size: 11px; color: var(--text-primary); }
+
+    /* ===== DIVIDER LABEL ===== */
+    .section-divider {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 20px 0;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--border); }
+    .divider-label { font-size: 11px; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ===== REVIEWS ===== */
+    .reviews { padding: 0 20px 10px; }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .review-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .reviewer-avatar {
+      width: 36px; height: 36px;
+      background: var(--accent-btn);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700; color: #fff;
+    }
+    .reviewer-name { font-size: 13px; font-weight: 600; }
+    .review-date { font-size: 11px; color: var(--text-muted); }
+    .review-text { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* ===== BOTTOM CTA ===== */
+    .bottom-cta {
+      position: sticky; bottom: 70px;
+      margin: 0 20px 10px;
+    }
+    .add-to-cart-btn {
+      width: 100%;
+      background: var(--accent-btn2);
+      border: none; border-radius: var(--radius-xl);
+      padding: 16px;
+      font-size: 15px; font-weight: 700;
+      color: #fff; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 6px 24px rgba(62,140,62,0.5);
+      transition: all 0.2s;
+    }
+    .add-to-cart-btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+      background: #2a5a2a; color: #fff;
+      padding: 10px 20px; border-radius: 20px;
+      font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s; z-index: 999;
+      border: 1px solid #3d8c3d;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    /* ===== DESKTOP CENTERING (above 430px) ===== */
+    @media (min-width: 430px) {
+      body { box-shadow: 0 0 60px rgba(0,0,0,0.6); }
+    }
+
+    /* ===== VERY SMALL SCREENS ===== */
+    @media (max-width: 360px) {
+      .hero-title { font-size: 24px; }
+      .product-card { min-width: 118px; max-width: 128px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart!</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="header-top">
+    <div class="menu-icon" aria-label="Menu">
+      <span></span><span></span><span style="width:14px"></span>
+    </div>
+    <div class="greeting">Hello, Anaya 👋</div>
+    <button class="bell-btn" aria-label="Notifications">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <div class="bell-dot"></div>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-leaf">🌿</div>
+  <h1 class="hero-title">Discover the<br/>Power of <span>Ayurveda</span></h1>
+  <p class="hero-sub">Ancient wisdom for modern life.</p>
+  <a href="#products" class="hero-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    Shop Now
+  </a>
+</section>
+
+<!-- ===== SEARCH ===== -->
+<div class="search-wrap">
+  <div class="search-bar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" placeholder="Search for products, herbs…" />
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<div class="categories">
+  <div class="cat-scroll">
+    <div class="cat-item active">
+      <div class="cat-icon">🌿</div>
+      <span class="cat-label">All</span>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">💆</div>
+      <span class="cat-label">Hair Care</span>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">✨</div>
+      <span class="cat-label">Skin Care</span>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">🛡️</div>
+      <span class="cat-label">Immunity</span>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">🧘</div>
+      <span class="cat-label">Wellness</span>
+    </div>
+    <div class="cat-item">
+      <div class="cat-icon">💊</div>
+      <span class="cat-label">Supplements</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOP PICKS ===== -->
+<div id="products">
+  <div class="section-header">
+    <h2 class="section-title">Top Picks For You</h2>
+    <a href="#" class="view-all">View All</a>
+  </div>
+
+  <div class="products-scroll">
+    <!-- Card 1 -->
+    <div class="product-card" onclick="addToCart('Ashwagandha Capsules', 599)">
+      <div class="product-img-wrap">🫙</div>
+      <div class="product-name">Ashwagandha Capsules</div>
+      <div class="product-desc">Stress Relief &amp; Energy Booster</div>
+      <div class="product-footer">
+        <span class="product-price">₹599</span>
+        <button class="cart-btn" aria-label="Add to cart">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="product-card" onclick="addToCart('Neem Tulsi Face Wash', 349)">
+      <div class="product-img-wrap">🧴</div>
+      <div class="product-name">Neem Tulsi Face Wash</div>
+      <div class="product-desc">Purifies Skin &amp; Fights Acne</div>
+      <div class="product-footer">
+        <span class="product-price">₹349</span>
+        <button class="cart-btn" aria-label="Add to cart">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="product-card" onclick="addToCart('Triphala Churna', 299)">
+      <div class="product-img-wrap">🏺</div>
+      <div class="product-name">Triphala Churna</div>
+      <div class="product-desc">Detox &amp; Digestive Wellness</div>
+      <div class="product-footer">
+        <span class="product-price">₹299</span>
+        <button class="cart-btn" aria-label="Add to cart">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="product-card" onclick="addToCart('Brahmi Hair Oil', 449)">
+      <div class="product-img-wrap">💚</div>
+      <div class="product-name">Brahmi Hair Oil</div>
+      <div class="product-desc">Strengthens &amp; Promotes Growth</div>
+      <div class="product-footer">
+        <span class="product-price">₹449</span>
+        <button class="cart-btn" aria-label="Add to cart">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURED PRODUCT ===== -->
+<div class="featured-section">
+  <div class="section-header" style="padding-top:20px;">
+    <h2 class="section-title">Featured Product</h2>
+    <a href="#" class="view-all">Details</a>
+  </div>
+
+  <div class="featured-card">
+    <div class="featured-inner">
+      <div class="featured-emoji">🫙</div>
+      <div class="featured-content">
+        <div class="featured-badge">
+          <span>✅</span> 100% Natural
+        </div>
+        <div class="featured-name">Ashwagandha Capsules</div>
+        <div class="featured-sub">Stress Relief &amp; Energy Booster</div>
+        <div style="display:flex;align-items:center;margin-bottom:10px;">
+          <span class="stars">★★★★★</span>
+          <span class="rating-count">4.8 (295 reviews)</span>
+        </div>
+        <div class="featured-row">
+          <span class="featured-price">₹599</span>
+          <button class="featured-btn" onclick="addToCart('Ashwagandha Capsules',599)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Badge Row -->
+    <div class="badge-row" style="padding:0 16px 16px;">
+      <div class="badge">
+        <span class="badge-icon">🚫</span>
+        <span class="badge-label">No Side Effects</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🌿</span>
+        <span class="badge-label">Ayurvedic Formula</span>
+      </div>
+      <div class="badge">
+        <span class="badge-icon">🧪</span>
+        <span class="badge-label">Lab Tested</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BENEFITS ===== -->
+<div class="section-header" style="padding-top:24px;">
+  <h2 class="section-title">Benefits</h2>
+</div>
+<div class="benefits">
+  <div class="benefits-grid">
+    <div class="benefit-item">
+      <div class="benefit-icon">🧘</div>
+      <span class="benefit-text">Reduces Stress</span>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">⚡</div>
+      <span class="benefit-text">Improves Stamina</span>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">😴</div>
+      <span class="benefit-text">Better Sleep</span>
+    </div>
+    <div class="benefit-item">
+      <div class="benefit-icon">🛡️</div>
+      <span class="benefit-text">Supports Immunity</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REVIEWS ===== -->
+<div class="section-divider"><div class="divider-line"></div><span class="divider-label">Reviews</span><div class="divider-line"></div></div>
+<div class="section-header"><h2 class="section-title">Customer Reviews</h2><a href="#" class="view-all">See All</a></div>
+<div class="reviews">
+  <div class="review-card">
+    <div class="review-top">
+      <div class="reviewer-avatar">P</div>
+      <div>
+        <div class="reviewer-name">Priya S.</div>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="review-date" style="margin-left:auto;">2 days ago</div>
+    </div>
+    <p class="review-text">Amazing product! I've been using it for a month and my stress levels have reduced significantly. Highly recommend it.</p>
+  </div>
+  <div class="review-card">
+    <div class="review-top">
+      <div class="reviewer-avatar" style="background:#3a6a5a;">R</div>
+      <div>
+        <div class="reviewer-name">Rahul M.</div>
+        <div class="stars">★★★★<span style="color:var(--border)">★</span></div>
+      </div>
+      <div class="review-date" style="margin-left:auto;">1 week ago</div>
+    </div>
+    <p class="review-text">Good quality capsules. Noticed improvement in energy after 2 weeks. Packaging is very good too.</p>
+  </div>
+</div>
+
+<!-- ===== BANNER ===== -->
+<div class="banner">
+  <div class="banner-tag">✦ Veda Wellness Promise</div>
+  <h3 class="banner-title">Ayurveda for a <span>Better You</span> 🌟</h3>
+  <p class="banner-sub">Natural. Safe. Effective.</p>
+</div>
+
+<!-- ===== CART SECTION ===== -->
+<div class="cart-section">
+  <div class="cart-title-row">
+    <h2 class="cart-title">My Cart</h2>
+    <button class="edit-btn">Edit</button>
+  </div>
+
+  <!-- Cart Item 1 -->
+  <div class="cart-item">
+    <div class="cart-item-img">🫙</div>
+    <div class="cart-item-info">
+      <div class="cart-item-name">Ashwagandha Capsules</div>
+      <div class="cart-item-price">₹599</div>
+    </div>
+    <div class="qty-ctrl">
+      <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+      <span class="qty-num">1</span>
+      <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+    </div>
+    <button class="del-btn" onclick="removeItem(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Cart Item 2 -->
+  <div class="cart-item">
+    <div class="cart-item-img">🧴</div>
+    <div class="cart-item-info">
+      <div class="cart-item-name">Neem Tulsi Face Wash</div>
+      <div class="cart-item-price">₹349</div>
+    </div>
+    <div class="qty-ctrl">
+      <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+      <span class="qty-num">1</span>
+      <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+    </div>
+    <button class="del-btn" onclick="removeItem(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Cart Item 3 -->
+  <div class="cart-item">
+    <div class="cart-item-img">🏺</div>
+    <div class="cart-item-info">
+      <div class="cart-item-name">Triphala Churna</div>
+      <div class="cart-item-price">₹299</div>
+    </div>
+    <div class="qty-ctrl">
+      <button class="qty-btn" onclick="changeQty(this,-1)">−</button>
+      <span class="qty-num">1</span>
+      <button class="qty-btn" onclick="changeQty(this,1)">+</button>
+    </div>
+    <button class="del-btn" onclick="removeItem(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Promo Code -->
+  <div class="promo-row">
+    <input class="promo-input" type="text" placeholder="Enter Promo Code" id="promoInput" />
+    <button class="promo-btn" onclick="applyPromo()">Apply</button>
+  </div>
+
+  <!-- Order Summary -->
+  <div class="summary-box">
+    <div class="summary-row"><span>Subtotal</span><span class="val">₹1,247</span></div>
+    <div class="summary-row discount"><span>Discount</span><span class="val">−₹124</span></div>
+    <div class="summary-row free"><span>Delivery</span><span class="val">FREE</span></div>
+    <hr class="summary-divider" />
+    <div class="summary-total"><span>Total</span><span>₹1,123</span></div>
+  </div>
+
+  <!-- Checkout -->
+  <button class="checkout-btn">
+    Proceed to Checkout
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+    </svg>
+  </button>
+</div>
+
+<!-- ===== BOTTOM NAV ===== -->
+<nav class="bottom-nav">
+  <div class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </div>
+  <div class="nav-item">
+    <span class="nav-icon">⊞</span>
+    <span class="nav-label">Categories</span>
+  </div>
+  <div class="nav-item">
+    <span class="nav-icon">📦</span>
+    <span class="nav-label">Orders</span>
+  </div>
+  <div class="nav-item">
+    <span class="nav-icon">👤</span>
+    <span class="nav-label">Profile</span>
+  </div>
+</nav>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Toast helper
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Add to cart
+  function addToCart(name, price) {
+    showToast('✓ ' + name + ' added to cart!');
+  }
+
+  // Qty change
+  function changeQty(btn, delta) {
+    const wrap = btn.closest('.qty-ctrl');
+    const num = wrap.querySelector('.qty-num');
+    let val = parseInt(num.textContent) + delta;
+    if (val < 1) val = 1;
+    num.textContent = val;
+  }
+
+  // Remove item
+  function removeItem(btn) {
+    const item = btn.closest('.cart-item');
+    item.style.transition = 'opacity 0.3s, transform 0.3s';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(20px)';
+    setTimeout(() => item.remove(), 300);
+    showToast('Item removed from cart');
+  }
+
+  // Apply promo
+  function applyPromo() {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    if (code === 'VEDA10') {
+      showToast('✓ Promo code applied! 10% off');
+    } else if (code) {
+      showToast('✗ Invalid promo code');
+    } else {
+      showToast('Please enter a promo code');
+    }
+  }
+
+  // Category switcher
+  document.querySelectorAll('.cat-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.cat-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  // Bottom nav switcher
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
