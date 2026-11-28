@@ -41,12 +41,14 @@ export function getImageUrl(image: string | null | undefined): string {
 }
 
 export function parseImages(images: string | null): string[] {
-  if (!images) return [];
+  if (!images) return ['/placeholder-product.jpg'];
   try {
     const parsed = JSON.parse(images);
-    return Array.isArray(parsed) ? parsed : [images];
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    if (typeof parsed === 'string') return [parsed];
+    return ['/placeholder-product.jpg'];
   } catch {
-    return [images];
+    return images ? [images] : ['/placeholder-product.jpg'];
   }
 }
 
