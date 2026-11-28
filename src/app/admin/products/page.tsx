@@ -66,8 +66,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-lg bg-g-600 overflow-hidden flex-shrink-0">
-                          <img src={getImageUrl(images[0])} alt={p.name} className="w-full h-full object-cover"
-                            onError={(e) => { (e.target as any).src = '/placeholder-product.jpg'; }} />
+                          <img src={getImageUrl(images[0])} alt={p.name} className="w-full h-full object-cover" />
                         </div>
                         <div>
                           <p className="text-sm font-medium text-white">{p.name}</p>
